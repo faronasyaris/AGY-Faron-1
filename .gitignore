@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+/web-app/database/*.sqlite
+/web-app/storage/app/private/*
+!/web-app/storage/app/private/.gitignore
+/web-app/storage/logs/*.log
+/web-app/public/hot
+/web-app/public/build
+/web-app/node_modules
+/web-app/vendor
+/rust-engine/target

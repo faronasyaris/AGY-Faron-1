@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Category extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'name',
+        'type',
+        'icon',
+        'color_token',
+        'keywords',
+        'sort_order',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'keywords' => 'array',
+            'sort_order' => 'integer',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
