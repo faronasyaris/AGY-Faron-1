@@ -1220,24 +1220,90 @@
       const matchedWallet = targetWalletType ? state.wallets.find((w) => w.type === targetWalletType) : null;
       const walletId = matchedWallet ? matchedWallet.id : (state.wallets[0]?.id || '');
 
-      // 4. Infer category & merchant note
-      let category = 'Lainnya';
-      if (type === 'income') {
-        if (/gaji/.test(lower)) category = 'Gaji';
-        else if (/(bonus|thr|komisi)/.test(lower)) category = 'Bonus';
-        else if (/(usaha|penjualan|omzet)/.test(lower)) category = 'Usaha';
-        else if (/(investasi|dividen)/.test(lower)) category = 'Investasi';
-      } else {
-        if (/(kopi|coffee|cafe|kafe|resto|warung|makan|bakso|mie|ayam|nasi|roti|bakery|starbucks|janji jiwa|kenangan|kfc|mcd)/.test(lower)) category = 'Makan & Minum';
-        else if (/(spbu|pertamina|shell|bensin|parkir|tol|gojek|grab|maxim|kereta|kai|transport)/.test(lower)) category = 'Transportasi';
-        else if (/(indomaret|alfamart|alfamidi|supermarket|hypermarket|hypermart|lotte|shopee|tokopedia|mart|toko)/.test(lower)) category = 'Belanja';
-        else if (/(pln|listrik|pdam|wifi|indihome|telkom|pulsa|kuota|bpjs|tagihan|sewa|kos)/.test(lower)) category = 'Tagihan';
-        else if (/(apotek|kimia farma|guardian|century|klinik|rumah sakit|dokter|obat)/.test(lower)) category = 'Kesehatan';
-        else if (/(bioskop|cgv|xxi|cinema|tiket|hotel|game|netflix|spotify)/.test(lower)) category = 'Hiburan';
+      // 4. Smart analysis: purchased items, debt/transfer recipient, category & natural Indonesian note
+      const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+      const matchKeywords = (regexList) => {
+        const found = [];
+        for (const [label, re] of regexList) {
+          if (re.test(lower) && !found.includes(label)) found.push(label);
+          if (found.length >= 3) break;
+        }
+        return found;
+      };
+
+      const foodItems = matchKeywords([
+        ['Kopi', /\b(kopi|coffee|latte|espresso|americano|cappuccino)\b/i],
+        ['Kentang', /\b(kentang|fries|french\s*fries)\b/i],
+        ['Roti', /\b(roti|bakery|croissant|toast)\b/i],
+        ['Nasi', /\b(nasi|fried\s*rice|rice\s*bowl)\b/i],
+        ['Ayam', /\b(ayam|chicken|geprek)\b/i],
+        ['Mie', /\b(mie|mi\b|ramen|bakmi|kwetiau)\b/i],
+        ['Bakso', /\b(bakso|soto|sate)\b/i],
+        ['Burger', /\b(burger|sandwich|pizza)\b/i],
+        ['Teh', /\b(teh|tea|matcha|thai\s*tea)\b/i],
+        ['Susu', /\b(susu|milk|boba)\b/i],
+        ['Jus', /\b(jus|juice|smoothie)\b/i],
+        ['Air mineral', /\b(air\s*mineral|aqua|le\s*minerale)\b/i],
+        ['Snack', /\b(snack|cemilan|camilan|keripik|kue|donat|donut|cake)\b/i],
+      ]);
+
+      const goodsItems = matchKeywords([
+        ['Sabun', /\b(sabun|soap|body\s*wash)\b/i],
+        ['Shampo', /\b(shampo|shampoo)\b/i],
+        ['Tisu', /\b(tisu|tissue)\b/i],
+        ['Detergen', /\b(detergen|rinso|pewangi)\b/i],
+        ['Pasta gigi', /\b(pasta\s*gigi|odol|sikat\s*gigi)\b/i],
+        ['Pakaian', /\b(baju|kaos|kemeja|celana|jaket|hoodie)\b/i],
+        ['Sepatu', /\b(sepatu|sandal)\b/i],
+        ['Elektronik', /\b(kabel|charger|headset|earphone|mouse|keyboard|hp|case)\b/i],
+        ['Alat tulis', /\b(buku|pulpen|pensil|kertas)\b/i],
+      ]);
+
+      const isDebtOrTransfer = /(bayar\s*hutang|pelunasan|cicilan|transfer\s*ke|penerima|kepada|beneficiary|payment\s*to|tujuan)/i.test(text);
+      let recipient = '';
+      if (isDebtOrTransfer) {
+        const recMatch = text.match(/(?:transfer\s*ke|bayar\s*hutang\s*(?:ke)?|cicilan\s*(?:ke)?|penerima|kepada|beneficiary|payment\s*to|nama\s*tujuan)\s*[:\-]?\s*([A-Za-z0-9 .]{2,30})/i);
+        if (recMatch && recMatch[1]) {
+          recipient = recMatch[1].replace(/\s{2,}/g, ' ').trim();
+        }
       }
 
       const merchantLine = lines.find((l) => l.length >= 3 && l.length <= 42 && !/^\d/.test(l) && !/^(jl\.|jalan|telp|no\.|tanggal|tgl|kasir|struk|nota|-|=)/i.test(l));
-      const note = merchantLine ? merchantLine.slice(0, 48) : (type === 'income' ? 'Hasil scan bukti masuk' : 'Hasil scan struk');
+
+      let category = 'Lainnya';
+      let note = '';
+
+      if (type === 'income') {
+        if (/gaji/.test(lower)) { category = 'Gaji'; note = 'Terima gaji'; }
+        else if (/(bonus|thr|komisi)/.test(lower)) { category = 'Bonus'; note = 'Terima bonus / komisi'; }
+        else if (/(usaha|penjualan|omzet)/.test(lower)) { category = 'Usaha'; note = 'Pemasukan usaha'; }
+        else if (/(investasi|dividen)/.test(lower)) { category = 'Investasi'; note = 'Hasil investasi'; }
+        else { note = recipient ? `Terima dari ${recipient}` : (merchantLine ? `Pemasukan — ${merchantLine.slice(0, 32)}` : 'Hasil scan bukti masuk'); }
+      } else if (isDebtOrTransfer && recipient) {
+        const isDebt = /(hutang|utang|cicilan|pelunasan|lunas)/i.test(lower);
+        category = 'Lainnya';
+        note = isDebt ? `Bayar hutang ke ${recipient}` : `Transfer / bayar ke ${recipient}`;
+      } else if (foodItems.length > 0 || /(kopi|coffee|cafe|kafe|resto|warung|makan|minum|bakery|starbucks|janji jiwa|kenangan|kfc|mcd)/i.test(lower)) {
+        category = 'Makan & Minum';
+        note = foodItems.length > 0 ? `Beli makan dan minum (${foodItems.join(', ')})` : 'Beli makan dan minum';
+      } else if (goodsItems.length > 0 || /(indomaret|alfamart|alfamidi|supermarket|hypermarket|hypermart|lotte|shopee|tokopedia|mart|toko)/i.test(lower)) {
+        category = 'Belanja';
+        note = goodsItems.length > 0 ? `Belanja barang (${goodsItems.join(', ')})` : 'Belanja barang';
+      } else if (/(spbu|pertamina|shell|bensin|parkir|tol|gojek|grab|maxim|kereta|kai|transport)/i.test(lower)) {
+        category = 'Transportasi';
+        note = 'Biaya transportasi';
+      } else if (/(pln|listrik|pdam|wifi|indihome|telkom|pulsa|kuota|bpjs|tagihan|sewa|kos)/i.test(lower)) {
+        category = 'Tagihan';
+        note = 'Pembayaran tagihan';
+      } else if (/(apotek|kimia farma|guardian|century|klinik|rumah sakit|dokter|obat)/i.test(lower)) {
+        category = 'Kesehatan';
+        note = 'Pembelian obat / kesehatan';
+      } else if (/(bioskop|cgv|xxi|cinema|tiket|hotel|game|netflix|spotify)/i.test(lower)) {
+        category = 'Hiburan';
+        note = 'Biaya hiburan';
+      } else {
+        note = merchantLine ? merchantLine.slice(0, 48) : 'Hasil scan struk';
+      }
 
       return { type, amount, category, walletId, note };
     }
