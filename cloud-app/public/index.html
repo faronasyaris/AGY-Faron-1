@@ -480,22 +480,26 @@
           </div>
         </section>
 
-        <div class="grid grid-cols-4 gap-2">
-          <button data-action="open-tx-sheet" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
+        <div class="grid grid-cols-5 gap-1.5">
+          <button data-action="open-tx-sheet" class="flex flex-col items-center gap-1.5 py-2.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
             <span class="w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            <span class="text-[11px] font-medium">Catat</span>
+            <span class="text-[10px] font-medium">Catat</span>
           </button>
-          <button data-action="open-voice-sheet" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
+          <button data-action="open-voice-sheet" class="flex flex-col items-center gap-1.5 py-2.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
             <span class="w-9 h-9 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span>
-            <span class="text-[11px] font-medium">Suara</span>
+            <span class="text-[10px] font-medium">Suara</span>
           </button>
-          <button data-action="open-transfer-sheet" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
+          <button data-action="open-receipt-scan" class="flex flex-col items-center gap-1.5 py-2.5 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/30 active:scale-[0.97] transition-transform">
+            <span class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+            <span class="text-[10px] font-semibold text-indigo-700 dark:text-indigo-300">Struk</span>
+          </button>
+          <button data-action="open-transfer-sheet" class="flex flex-col items-center gap-1.5 py-2.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
             <span class="w-9 h-9 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
-            <span class="text-[11px] font-medium">Transfer</span>
+            <span class="text-[10px] font-medium">Transfer</span>
           </button>
-          <button data-tab="debts" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
+          <button data-tab="debts" class="flex flex-col items-center gap-1.5 py-2.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:scale-[0.97] transition-transform">
             <span class="w-9 h-9 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <span class="text-[11px] font-medium">Brankas</span>
+            <span class="text-[10px] font-medium">Brankas</span>
           </button>
         </div>
 
@@ -770,10 +774,11 @@
       const cats = CATEGORIES[type] || CATEGORIES.expense;
       const selectedCat = prefill.category && cats.includes(prefill.category) ? prefill.category : cats[0];
       let receiptDataUrl = prefill.receiptDataUrl || '';
+      const sourceLabel = prefill.sourceLabel || (prefill.source === 'receipt_scan' ? 'Dari foto struk' : 'Dari suara');
       const voiceBadge = prefill.autoDetected
         ? `<div class="mb-3 rounded-xl px-3 py-2 text-xs font-medium flex items-center justify-between ${type === 'income' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'}">
             <span>Terdeteksi otomatis: <strong>${type === 'income' ? 'Pemasukan' : 'Pengeluaran'}</strong></span>
-            <span>Dari suara</span>
+            <span>${escapeHtml(sourceLabel)}</span>
           </div>`
         : '';
       openSheet(`
@@ -796,7 +801,7 @@
             <div>
               <label class="text-xs text-zinc-500">Dompet</label>
               <select id="tx-wallet" class="w-full min-h-[44px] rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 mt-1 text-sm">
-                ${state.wallets.map((w) => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('')}
+                ${state.wallets.map((w) => `<option value="${w.id}" ${prefill.walletId === w.id ? 'selected' : ''}>${escapeHtml(w.name)}</option>`).join('')}
               </select>
             </div>
             <div>
@@ -824,8 +829,8 @@
                 Galeri
               </button>
             </div>
-            <div id="tx-receipt-preview" class="hidden mt-2 relative rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700">
-              <img id="tx-receipt-img" src="" alt="Preview foto struk" class="w-full max-h-40 object-cover" />
+            <div id="tx-receipt-preview" class="${receiptDataUrl ? '' : 'hidden'} mt-2 relative rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700">
+              <img id="tx-receipt-img" src="${receiptDataUrl}" alt="Preview foto struk" class="w-full max-h-40 object-cover" />
               <button type="button" id="tx-receipt-remove" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/70 text-white text-xs font-medium">Hapus</button>
             </div>
           </div>
@@ -1154,6 +1159,166 @@
       startListening();
     }
 
+    function loadTesseract() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        s.onload = () => resolve(window.Tesseract);
+        s.onerror = () => reject(new Error('Gagal memuat pembaca struk. Periksa koneksi internet.'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function parseReceiptText(rawText) {
+      const text = String(rawText || '');
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const lower = text.toLowerCase();
+
+      // 1. Detect type (income vs expense)
+      const incomeKw = /(gaji|slip gaji|pemasukan|transfer masuk|dana masuk|kredit masuk|refund|cashback|setoran masuk|komisi|honor|dividen|pembayaran diterima|terima dari)/;
+      const expenseKw = /(total|subtotal|bayar|struk|nota|kasir|pembelian|belanja|invoice|tagihan|ppn|pajak|kembali|kembalian)/;
+      const type = incomeKw.test(lower) && !/(struk|nota|kasir|kembali|kembalian)/.test(lower) ? 'income' : (expenseKw.test(lower) ? 'expense' : 'expense');
+
+      // 2. Extract amount (prioritize TOTAL / GRAND TOTAL / TOTAL BAYAR lines)
+      const extractNums = (line) => {
+        const matches = line.match(/(?:rp\.?\s*)?(\d{1,3}(?:[.,]\d{3})+|\d{4,})/gi) || [];
+        return matches.map((m) => parseInt(m.replace(/\D/g, ''), 10)).filter((n) => n >= 500 && n <= 100_000_000);
+      };
+
+      let amount = 0;
+      const totalLineRegex = /(grand\s*total|total\s*bayar|total\s*belanja|total\s*tagihan|jumlah\s*bayar|netto|\btotal\b)/i;
+      const skipLineRegex = /(kembali|kembalian|ppn|pajak|diskon|subtotal|sub\s*total|poin|qty|no\.?\s*struk|telp|hp|wa|npwp)/i;
+
+      for (const line of lines) {
+        if (totalLineRegex.test(line) && !skipLineRegex.test(line)) {
+          const nums = extractNums(line);
+          if (nums.length) {
+            const candidate = Math.max(...nums);
+            if (candidate > amount) amount = candidate;
+          }
+        }
+      }
+      if (!amount) {
+        const allNums = [];
+        for (const line of lines) {
+          if (skipLineRegex.test(line)) continue;
+          allNums.push(...extractNums(line));
+        }
+        if (allNums.length) amount = Math.max(...allNums);
+      }
+
+      // 3. Detect payment method -> match user's wallet
+      let targetWalletType = '';
+      if (/(qris|gopay|go-pay|ovo|dana|shopeepay|spay|linkaja|e-wallet|ewallet|emoney|e-money)/.test(lower)) {
+        targetWalletType = 'ewallet';
+      } else if (/(bca|mandiri|bni|bri|cimb|permata|danamon|seabank|jago|jenius|debit|kredit|kartu|edc|transfer|bank|va\b)/.test(lower)) {
+        targetWalletType = 'bank';
+      } else if (/(tunai|cash|uang tunai)/.test(lower)) {
+        targetWalletType = 'cash';
+      }
+      const matchedWallet = targetWalletType ? state.wallets.find((w) => w.type === targetWalletType) : null;
+      const walletId = matchedWallet ? matchedWallet.id : (state.wallets[0]?.id || '');
+
+      // 4. Infer category & merchant note
+      let category = 'Lainnya';
+      if (type === 'income') {
+        if (/gaji/.test(lower)) category = 'Gaji';
+        else if (/(bonus|thr|komisi)/.test(lower)) category = 'Bonus';
+        else if (/(usaha|penjualan|omzet)/.test(lower)) category = 'Usaha';
+        else if (/(investasi|dividen)/.test(lower)) category = 'Investasi';
+      } else {
+        if (/(kopi|coffee|cafe|kafe|resto|warung|makan|bakso|mie|ayam|nasi|roti|bakery|starbucks|janji jiwa|kenangan|kfc|mcd)/.test(lower)) category = 'Makan & Minum';
+        else if (/(spbu|pertamina|shell|bensin|parkir|tol|gojek|grab|maxim|kereta|kai|transport)/.test(lower)) category = 'Transportasi';
+        else if (/(indomaret|alfamart|alfamidi|supermarket|hypermarket|hypermart|lotte|shopee|tokopedia|mart|toko)/.test(lower)) category = 'Belanja';
+        else if (/(pln|listrik|pdam|wifi|indihome|telkom|pulsa|kuota|bpjs|tagihan|sewa|kos)/.test(lower)) category = 'Tagihan';
+        else if (/(apotek|kimia farma|guardian|century|klinik|rumah sakit|dokter|obat)/.test(lower)) category = 'Kesehatan';
+        else if (/(bioskop|cgv|xxi|cinema|tiket|hotel|game|netflix|spotify)/.test(lower)) category = 'Hiburan';
+      }
+
+      const merchantLine = lines.find((l) => l.length >= 3 && l.length <= 42 && !/^\d/.test(l) && !/^(jl\.|jalan|telp|no\.|tanggal|tgl|kasir|struk|nota|-|=)/i.test(l));
+      const note = merchantLine ? merchantLine.slice(0, 48) : (type === 'income' ? 'Hasil scan bukti masuk' : 'Hasil scan struk');
+
+      return { type, amount, category, walletId, note };
+    }
+
+    function openReceiptScanSheet() {
+      openSheet(`
+        <div class="text-center py-2">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <h3 class="text-base font-bold">Scan Struk Otomatis</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Foto struk dengan jelas. Cakeku otomatis membaca total, jenis transaksi, dan metode pembayaran lalu membuka Preview.</p>
+          <input id="scan-cam-input" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="scan-gal-input" type="file" accept="image/*" class="hidden" />
+          <div id="scan-actions" class="grid grid-cols-2 gap-2.5 mt-5">
+            <button type="button" id="scan-cam-btn" class="min-h-[48px] rounded-xl bg-indigo-600 text-white text-sm font-semibold active:scale-[0.97] transition-transform">Ambil Foto</button>
+            <button type="button" id="scan-gal-btn" class="min-h-[48px] rounded-xl border border-zinc-200 dark:border-zinc-700 text-sm font-medium active:scale-[0.97] transition-transform">Dari Galeri</button>
+          </div>
+          <div id="scan-progress" class="hidden mt-5 text-left">
+            <div class="flex justify-between text-xs font-medium mb-1.5">
+              <span id="scan-status-text" class="text-indigo-600 dark:text-indigo-400">Menyiapkan pembaca struk...</span>
+              <span id="scan-status-pct" class="tabular-nums text-zinc-500">0%</span>
+            </div>
+            <div class="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+              <div id="scan-bar" class="h-full rounded-full bg-indigo-600 transition-all duration-200" style="width:10%"></div>
+            </div>
+          </div>
+        </div>
+      `);
+
+      const processFile = async (file) => {
+        if (!file) return;
+        const actionsEl = $('#scan-actions');
+        const progEl = $('#scan-progress');
+        const statusEl = $('#scan-status-text');
+        const pctEl = $('#scan-status-pct');
+        const barEl = $('#scan-bar');
+        if (actionsEl) actionsEl.classList.add('hidden');
+        if (progEl) progEl.classList.remove('hidden');
+
+        let compressed = '';
+        try {
+          compressed = await compressReceiptImage(file, 1280, 0.78);
+          if (statusEl) statusEl.textContent = 'Memuat pembaca teks...';
+          const Tesseract = await loadTesseract();
+          const result = await Tesseract.recognize(compressed, 'ind+eng', {
+            logger: (m) => {
+              if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+                const pct = Math.max(10, Math.round(m.progress * 100));
+                if (statusEl) statusEl.textContent = 'Membaca isi struk...';
+                if (pctEl) pctEl.textContent = pct + '%';
+                if (barEl) barEl.style.width = pct + '%';
+              }
+            }
+          });
+          const parsed = parseReceiptText(result?.data?.text || '');
+          openTxSheet({
+            ...parsed,
+            receiptDataUrl: compressed,
+            source: 'receipt_scan',
+            sourceLabel: 'Dari foto struk',
+            autoDetected: true
+          });
+        } catch (err) {
+          toast('Struk belum terbaca jelas. Silakan cek di Preview.');
+          openTxSheet({
+            type: 'expense',
+            receiptDataUrl: compressed,
+            source: 'receipt_scan',
+            sourceLabel: 'Dari foto struk',
+            autoDetected: true
+          });
+        }
+      };
+
+      $('#scan-cam-btn').addEventListener('click', () => $('#scan-cam-input').click());
+      $('#scan-gal-btn').addEventListener('click', () => $('#scan-gal-input').click());
+      $('#scan-cam-input').addEventListener('change', (e) => processFile(e.target.files[0]));
+      $('#scan-gal-input').addEventListener('change', (e) => processFile(e.target.files[0]));
+    }
+
     // Event delegation
     document.addEventListener('click', async (e) => {
       const btn = e.target.closest('button');
@@ -1166,6 +1331,8 @@
         openTxSheet();
       } else if (btn.dataset.action === 'open-voice-sheet') {
         openVoiceSheet();
+      } else if (btn.dataset.action === 'open-receipt-scan') {
+        openReceiptScanSheet();
       } else if (btn.dataset.action === 'open-wallet-sheet') {
         openWalletSheet();
       } else if (btn.dataset.action === 'open-transfer-sheet') {
