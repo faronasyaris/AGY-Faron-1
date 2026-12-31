@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#09090B"/>
+  <!-- Minimalist geometric 'C' merged with wallet/ledger fold -->
+  <path d="M336 164C312.5 141.5 280.8 128 246 128C174.2 128 116 185.3 116 256C116 326.7 174.2 384 246 384C280.8 384 312.5 370.5 336 348" stroke="#FAFAFA" stroke-width="40" stroke-linecap="round"/>
+  <path d="M268 216H372C385.3 216 396 226.7 396 240V272C396 285.3 385.3 296 372 296H268C254.7 296 244 285.3 244 272V240C244 226.7 254.7 216 268 216Z" stroke="#FAFAFA" stroke-width="28"/>
+  <circle cx="348" cy="256" r="14" fill="#FAFAFA"/>
+</svg>

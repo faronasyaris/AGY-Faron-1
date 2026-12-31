@@ -1,0 +1,160 @@
+{
+  "name": "cakeku-demo-60s-portrait",
+  "url": "https://cakeku.cloud.run",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "vertical": true,
+  "output": "output/cakeku-demo-60s-portrait.mp4",
+  "captionPosition": "safe-top",
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1500,
+      "caption": "Catat Keuangan Tanpa Ribet"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-period='daily']",
+      "caption": "Pantau Cashflow & Privasi"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-period='weekly']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-period='monthly']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='toggle-hide-balance']"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='toggle-hide-balance']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='open-tx-sheet']",
+      "caption": "Nominal Cepat + Foto Struk"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-tx-type='income']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-quick-amt='100000']"
+    },
+    {
+      "action": "fill",
+      "selector": "#tx-note",
+      "value": "Uang saku"
+    },
+    {
+      "action": "upload",
+      "selector": "#tx-receipt-gallery",
+      "file": "assets/struk-demo.jpg"
+    },
+    {
+      "action": "click",
+      "selector": "#tx-form button[type='submit']"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='open-voice-sheet']",
+      "caption": "Malas Ngetik? Pakai Suara!"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "click",
+      "selector": "#sheet-backdrop"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='open-transfer-sheet']",
+      "caption": "Multi-Dompet & Cari Instan"
+    },
+    {
+      "action": "fill",
+      "selector": "#tr-amount",
+      "value": "50000"
+    },
+    {
+      "action": "click",
+      "selector": "#transfer-form button[type='submit']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-tab='history']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-hfilter='expense']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-tab='analytics']",
+      "caption": "Analitik & Target Tabungan"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='open-goal-sheet']"
+    },
+    {
+      "action": "fill",
+      "selector": "#g-name",
+      "value": "Dana Darurat"
+    },
+    {
+      "action": "fill",
+      "selector": "#g-target",
+      "value": "500000"
+    },
+    {
+      "action": "click",
+      "selector": "#goal-form button[type='submit']"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-tab='debts']",
+      "caption": "Brankas Berpassword"
+    },
+    {
+      "action": "fill",
+      "selector": "#vault-pwd",
+      "value": "123456"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "click",
+      "selector": "button[data-tab='home']",
+      "caption": "Light & Dark Mode — cakeku.cloud.run"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-action='toggle-theme']"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    }
+  ]
+}
